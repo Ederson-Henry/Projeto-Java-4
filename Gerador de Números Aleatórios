@@ -1,0 +1,66 @@
+package com.example.randomgen;
+
+import java.util.Random;
+
+public class RandomNumberGenerator {
+
+    private static final Random random = new Random();
+
+    public static int generateInt(int min, int max) {
+        return random.nextInt(max - min + 1) + min;
+    }
+
+    public static double generateDouble(double min, double max) {
+        return min + (max - min) * random.nextDouble();
+    }
+}
+package com.example.randomgen;
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int option;
+
+        do {
+            System.out.println("\n=== GERADOR DE NÚMEROS ALEATÓRIOS ===");
+            System.out.println("1. Gerar número inteiro");
+            System.out.println("2. Gerar número decimal");
+            System.out.println("0. Sair");
+            System.out.print("Escolha uma opção: ");
+            option = scanner.nextInt();
+
+            if (option == 0) {
+                System.out.println("Encerrando...");
+                break;
+            }
+
+            System.out.print("Digite o valor mínimo: ");
+            double min = scanner.nextDouble();
+
+            System.out.print("Digite o valor máximo: ");
+            double max = scanner.nextDouble();
+
+            if (min > max) {
+                System.out.println("O valor mínimo não pode ser maior que o máximo!");
+                continue;
+            }
+
+            switch (option) {
+                case 1 -> {
+                    int result = RandomNumberGenerator.generateInt((int) min, (int) max);
+                    System.out.println("Número inteiro gerado: " + result);
+                }
+                case 2 -> {
+                    double result = RandomNumberGenerator.generateDouble(min, max);
+                    System.out.printf("Número decimal gerado: %.4f%n", result);
+                }
+                default -> System.out.println("Opção inválida!");
+            }
+
+        } while (option != 0);
+
+        scanner.close();
+    }
+}
